@@ -4,7 +4,7 @@ title: Privacy Policy — YT Translate Studio
 
 # Privacy Policy — YT Translate Studio
 
-_Last updated: 29 October 2026_
+_Last updated: 30 November 2026_
 _Contact: lexuanhieu@gmail.com_
 
 YT Translate Studio is a browser extension for Google Chrome that helps YouTube
@@ -69,7 +69,7 @@ Google Sheet). It sends and the server stores:
 
 No video content, titles, descriptions or subtitles are ever sent to the
 license server. License records are kept while your access is active so the
-extension can check your status; see section 7 for deletion.
+extension can check your status; see section 8 for deletion.
 
 ## 5. Translation providers (chosen by you)
 
@@ -89,7 +89,46 @@ extension storage on your device and are never sent to the developer.
   purposes.
 - We do not collect data from people who do not use the extension.
 
-## 7. Revoking access and deleting your data
+## 7. Data protection and security measures
+
+We protect the data described above — including the sensitive data accessed
+through the `youtube.force-ssl` scope — with the following mechanisms:
+
+- **Encryption in transit.** Every call the extension makes — to Google APIs
+  (YouTube Data API v3, the Chrome identity service), to the translation
+  provider you choose, and to the license server — travels over HTTPS/TLS.
+  No Google user data is ever transmitted over an unencrypted connection.
+- **Tokens stay on your device.** OAuth access and refresh tokens are stored
+  only in Chrome's extension storage (`chrome.storage.local`) on your own
+  computer, under your browser profile. They are never sent to, logged by,
+  or stored on any server operated by the developer. The single exception is
+  the optional local subtitle server described in section 3: the token is
+  passed to that program over the loopback interface (127.0.0.1) of your own
+  machine for one request at a time; the server does not persist or log it.
+- **No developer-side storage of your YouTube content.** Titles, descriptions
+  and caption tracks are processed inside your browser and exchanged directly
+  between your browser and Google/YouTube and the translation provider you
+  selected. The developer operates no database or cloud storage containing
+  your videos, titles, descriptions or subtitles.
+- **Local subtitle server hardening.** The optional subtitle server listens
+  only on 127.0.0.1 (it is not reachable from the network), accepts requests
+  only from this extension's browser origin, and stores subtitle files only
+  in folders on your own computer.
+- **License server access control.** The license record listed in section 4
+  is the only user data held on the developer's side. It is stored in a
+  Google Sheet accessible only from the developer's own Google account, is
+  reached only over HTTPS, and is used solely for approval and plan checks.
+- **API keys stay local.** Any translation-provider API key you enter is
+  stored only in the extension's local storage on your device and is sent
+  only to that provider when you run a translation.
+- **Minimization and revocation.** The extension requests only the two scopes
+  listed in section 1. You can revoke them at any time as described in
+  section 8; uninstalling the extension deletes its local storage, including
+  tokens and keys.
+- **Security contact.** To report a security or data-protection concern, or
+  to request deletion of your license record, contact lexuanhieu@gmail.com.
+
+## 8. Revoking access and deleting your data
 
 - **Revoke access at any time:** visit
   https://myaccount.google.com/permissions and remove YT Translate Studio.
@@ -101,7 +140,7 @@ extension storage on your device and are never sent to the developer.
   installation IDs, plan and registration data), contact us at
   lexuanhieu@gmail.com. We will delete the record and confirm by email.
 
-## 8. YouTube API Services — Limited Use disclosure
+## 9. YouTube API Services — Limited Use disclosure
 
 YT Translate Studio uses YouTube API Services. By using the extension you
 also agree to the YouTube Terms of Service (https://www.youtube.com/t/terms),
@@ -116,76 +155,9 @@ others except as necessary to provide those features, is not used for
 advertising, and is not read by humans except with your consent, for security
 purposes, or as required by law.
 
-## 9. Changes to this policy
+## 10. Changes to this policy
 
 We may update this policy. The current version will always be available at
 this address, with a new "last updated" date.
 
 ---
-
-# Chính sách bảo mật — YT Translate Studio (bản tiếng Việt)
-
-_Cập nhật lần cuối: 29/10/2026_
-_Liên hệ: lexuanhieu@gmail.com_
-
-YT Translate Studio là tiện ích mở rộng (extension) cho trình duyệt Chrome,
-giúp người sáng tạo YouTube dịch tiêu đề, mô tả và phụ đề video của chính họ
-sang nhiều ngôn ngữ, ngay trong YouTube Studio.
-
-## Extension truy cập những dữ liệu nào, để làm gì
-
-- **Quyền YouTube (`youtube.force-ssl`):** đọc và ghi tiêu đề, mô tả, phụ đề
-  của **chính video của bạn** qua YouTube Data API v3 chính thức: xem kênh và
-  video của bạn, đọc bản địa hóa/phụ đề hiện có, ghi tiêu đề/mô tả đã dịch,
-  thêm hoặc xóa track phụ đề đã dịch theo yêu cầu của bạn.
-- **Email (`userinfo.email`):** đọc địa chỉ email của tài khoản Google đang
-  đăng nhập, chỉ dùng làm định danh để kiểm tra bản quyền/gói sử dụng và hiển
-  thị cho bạn biết đang đăng nhập bằng tài khoản nào.
-- Đăng nhập do Google xử lý toàn bộ qua Chrome identity API — extension
-  **không bao giờ thấy hay lưu mật khẩu Google** của bạn. Access token do
-  Google cấp được giữ trong trình duyệt của bạn và chỉ dùng để gọi API thay
-  bạn, trên kênh của bạn.
-
-## Máy chủ phụ đề (tùy chọn, chạy trên máy của bạn)
-
-Một số tính năng phụ đề dùng chương trình companion chạy trên **chính máy
-tính của bạn**. Khi cần máy chủ này ghi phụ đề lên kênh, extension đính kèm
-access token hiện tại vào đúng lượt gọi đó; **máy chủ không lưu token** —
-dùng xong là bỏ. Mọi trao đổi chỉ diễn ra trong máy của bạn (127.0.0.1).
-
-## Máy chủ bản quyền
-
-Để quản lý duyệt tài khoản và gói sử dụng, extension liên hệ máy chủ bản
-quyền của nhà phát triển (Google Apps Script + Google Sheet). Máy chủ lưu:
-email của bạn (hoặc license key bạn nhập), mã cài đặt ngẫu nhiên trên máy
-bạn, phiên bản extension, trạng thái duyệt và gói của bạn; nếu bạn gửi yêu
-cầu đăng ký: số ngày gói, số máy, số kênh bạn chọn và ghi chú bạn viết.
-**Không có nội dung video nào được gửi tới máy chủ bản quyền.**
-
-## Nhà cung cấp dịch
-
-Văn bản bạn chọn dịch chỉ được gửi tới nhà cung cấp **bạn chọn hoặc cấu
-hình** (Google Translate, MyMemory, DeepL, Google Cloud Translation, hoặc
-máy chủ dịch trên máy của bạn) để tạo bản dịch bạn yêu cầu. API key bạn nhập
-chỉ lưu trong trình duyệt của bạn, không gửi cho nhà phát triển.
-
-## Cam kết
-
-- Không bán, không cho thuê dữ liệu cá nhân; không chia sẻ dữ liệu tài khoản
-  Google ngoài các dịch vụ nêu trên khi bạn yêu cầu.
-- Không dùng dữ liệu cho quảng cáo, hồ sơ hóa hay đánh giá tín dụng.
-- Việc dùng dữ liệu từ Google API tuân thủ Google API Services User Data
-  Policy, gồm yêu cầu Limited Use.
-
-## Thu hồi quyền và xóa dữ liệu
-
-- **Thu hồi quyền bất cứ lúc nào:** vào https://myaccount.google.com/permissions
-  và gỡ YT Translate Studio — extension lập tức mất quyền truy cập.
-- **Dữ liệu cục bộ** (cài đặt, bản nháp, hàng đợi, API key) nằm trong trình
-  duyệt và bị xóa khi bạn gỡ extension.
-- **Hồ sơ bản quyền:** muốn xóa hồ sơ (email, mã cài đặt, gói, dữ liệu đăng
-  ký), liên hệ lexuanhieu@gmail.com — chúng tôi sẽ xóa và xác nhận lại qua email.
-
-Sử dụng extension đồng nghĩa bạn cũng đồng ý với Điều khoản dịch vụ YouTube
-(https://www.youtube.com/t/terms); việc dùng dịch vụ Google của bạn tuân
-theo Chính sách bảo mật của Google (https://policies.google.com/privacy).

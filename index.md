@@ -51,3 +51,30 @@ endorsed by, or sponsored by Google LLC or YouTube**. "YouTube" is a
 trademark of Google LLC. This extension uses the official YouTube API
 Services, and use is subject to the
 [YouTube Terms of Service](https://www.youtube.com/t/terms).
+
+## Pricing
+
+YT Translate Studio is free to use with a Free plan. The optional
+**Full plan** unlocks bulk translation across a whole channel,
+unlimited target languages per run, and priority features:
+
+- **Full – 1 year: US$19** (one-time payment, no auto-renewal)
+- **Full – Lifetime: US$59** (one-time payment)
+
+Payments are processed by Paddle.com Market Limited, our merchant
+of record. Prices exclude VAT/sales tax where applicable; Paddle
+calculates and adds any required tax at checkout.
+
+## Refund policy
+
+If the Full plan does not work as described, contact us within
+**14 days** of purchase at support@kvtm.xyz and we will refund the
+purchase in full. Refunds are issued through Paddle to the original
+payment method.
+
+## Contact
+
+- Email: support@kvtm.xyz
+- Product: YT Translate Studio – Chrome extension for translating
+  YouTube titles, descriptions and subtitles
+- Privacy policy: https://yt.kvtm.xyz/privacy

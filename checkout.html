@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT Translate Studio — Thanh toán / Checkout</title>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background:#0d1221; color:#eef3fb; display:flex; min-height:100vh;
+         align-items:center; justify-content:center; padding:24px; box-sizing:border-box; }
+  .card { max-width:520px; width:100%; background:#11172a; border:1px solid rgba(150,170,220,.18);
+          border-radius:16px; padding:28px; text-align:center; }
+  h1 { font-size:20px; margin:0 0 8px; color:#ecd08b; }
+  p { color:#cfe0f7; line-height:1.55; font-size:15px; }
+  .dim { color:#98a6c4; font-size:13px; }
+  button { background:#2f9bff; color:#fff; border:0; border-radius:10px;
+           padding:13px 26px; font-size:15px; font-weight:700; cursor:pointer; margin-top:14px; }
+  button:disabled { opacity:.55; cursor:wait; }
+</style>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+</head>
+<body>
+<div class="card">
+  <h1>YT Translate Studio</h1>
+  <p id="msg">Đang mở cổng thanh toán…<br><span class="dim">Opening secure checkout…</span></p>
+  <button id="btn" class="hidden" style="display:none">Thanh toán / Pay now</button>
+  <p class="dim" id="note"></p>
+</div>
+<script>
+  // ====== ĐIỀN CLIENT TOKEN PADDLE CỦA BẠN VÀO ĐÂY ======
+  // Paddle Dashboard → Developer tools → Authentication → Client-side token.
+  // Token này là khóa CÔNG KHAI (dùng phía trình duyệt), an toàn khi để ở trang này.
+  var PADDLE_CLIENT_TOKEN = 'ĐIỀN_CLIENT_TOKEN_PADDLE_VÀO_ĐÂY';
+  // =======================================================
+
+  var q = new URLSearchParams(location.search);
+  var priceId = q.get('priceId') || '';
+  var email = q.get('email') || '';
+  var code = q.get('code') || '';
+  var msg = document.getElementById('msg');
+  var btn = document.getElementById('btn');
+  var note = document.getElementById('note');
+
+  function fail(text) {
+    msg.innerHTML = text;
+  }
+
+  if (!priceId) {
+    fail('Thiếu mã gói thanh toán. Hãy mở lại từ nút thanh toán trong extension.<br>' +
+         '<span class="dim">Missing price. Please reopen from the payment button inside the extension.</span>');
+  } else if (PADDLE_CLIENT_TOKEN.indexOf('ĐIỀN_') === 0) {
+    fail('Cổng thanh toán quốc tế chưa được cấu hình xong.<br>' +
+         '<span class="dim">International checkout is not configured yet.</span>');
+  } else {
+    Paddle.Environment.set('production');
+    Paddle.Initialize({
+      token: PADDLE_CLIENT_TOKEN,
+      eventCallback: function (ev) {
+        if (ev && ev.name === 'checkout.completed') {
+          msg.innerHTML = 'Thanh toán thành công! Gói của bạn sẽ tự mở trong khoảng một phút — ' +
+            'quay lại extension, mục Bản quyền, bấm “Tôi đã thanh toán — kiểm tra lại”.<br>' +
+            '<span class="dim">Payment successful! Your plan unlocks within about a minute — ' +
+            'go back to the extension, License section, and press “I have paid — check again”.</span>';
+          btn.style.display = 'none';
+        }
+      }
+    });
+    function openCheckout() {
+      var opts = {
+        items: [{ priceId: priceId, quantity: 1 }],
+        customData: { email: email, code: code },
+        settings: { displayMode: 'overlay', locale: 'vi' }
+      };
+      if (email) opts.customer = { email: email };
+      Paddle.Checkout.open(opts);
+    }
+    btn.style.display = '';
+    btn.addEventListener('click', openCheckout);
+    note.textContent = email ? ('Tài khoản nhận gói / Account: ' + email) : '';
+    openCheckout();
+  }
+</script>
+</body>
+</html>

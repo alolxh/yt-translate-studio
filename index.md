@@ -58,6 +58,7 @@ YT Translate Studio is free to use with a Free plan. The optional
 **Full plan** unlocks bulk translation across a whole channel,
 unlimited target languages per run, and priority features:
 
+- **Full – 1 month: US$2.99** (one-time payment, no auto-renewal)
 - **Full – 1 year: US$19** (one-time payment, no auto-renewal)
 - **Full – Lifetime: US$59** (one-time payment)
 
@@ -67,10 +68,17 @@ calculates and adds any required tax at checkout.
 
 ## Refund policy
 
-If the Full plan does not work as described, contact us within
-**14 days** of purchase at support@kvtm.xyz and we will refund the
-purchase in full. Refunds are issued through Paddle to the original
-payment method.
+All sales are final — **no refunds**. The Free plan lets you evaluate
+the tool before purchasing, so please make sure it fits your workflow
+before buying the Full plan.
+
+## Terms of service
+
+By purchasing or using YT Translate Studio you agree to use it only on
+YouTube channels you own or are authorized to manage, in compliance
+with the YouTube Terms of Service. The software is provided as-is;
+the Full plan unlocks the features described above for the purchased
+period (or lifetime, for the Lifetime plan).
 
 ## Contact
 
